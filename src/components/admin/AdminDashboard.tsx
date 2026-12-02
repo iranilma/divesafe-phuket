@@ -29,12 +29,10 @@ import {
 
 interface AdminDashboardProps {
   onLogout: () => void;
-  onNavigateToCustomer: () => void;
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
-  onLogout,
-  onNavigateToCustomer
+  onLogout
 }) => {
   const { leads, settings } = useData();
 
@@ -77,8 +75,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
               <div>
-                <h1 className="font-extrabold text-white text-sm tracking-tight">DIVESAFE ADMIN</h1>
-                <p className="text-[10px] text-cyan-400 font-mono">Phuket Hub Manager</p>
+                <h1 className="font-extrabold text-white text-sm tracking-tight">BUSINESS HUB</h1>
+                <p className="text-[10px] text-cyan-400 font-mono">DiveSafe Phuket Operations</p>
               </div>
             </div>
 
@@ -127,13 +125,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
         {/* Sidebar Footer */}
         <div className="p-4 border-t border-slate-800 space-y-2">
-          <button
-            onClick={onNavigateToCustomer}
+          <a
+            href="/finder"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+            title="Open the public customer-facing Dive Experience Finder in a new tab"
           >
-            <span>Customer View</span>
+            <span>Public Finder</span>
             <ExternalLink className="w-3.5 h-3.5" />
-          </button>
+          </a>
 
           <button
             onClick={onLogout}
@@ -150,7 +151,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* Top bar */}
         <header className="bg-slate-900/60 border-b border-slate-800 px-6 py-3.5 flex items-center justify-between backdrop-blur-md">
           <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="text-slate-500 font-mono">STAFF ACCESS</span>
+            <span className="text-slate-500 font-mono">BUSINESS HUB</span>
             <span>/</span>
             <span className="text-white font-semibold capitalize">{activeTab}</span>
           </div>
@@ -161,14 +162,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <span className="text-slate-400 font-medium">Operator:</span>
               <strong className="text-white">{settings.managerName}</strong>
             </div>
-
-            <button
-              onClick={onNavigateToCustomer}
-              className="px-3 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all"
-            >
-              <span>Back to Customer Page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </button>
           </div>
         </header>
 

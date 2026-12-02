@@ -50,13 +50,13 @@ export const AdminAutomations: React.FC<AdminAutomationsProps> = ({ onSelectLead
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">
-          <Zap className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Simulated Automation Engine</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/80 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+          <Zap className="w-3.5 h-3.5 text-amber-400" />
+          <span>Simulated Workflows (Demo Only)</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-white">Automation Centre</h2>
         <p className="text-xs text-slate-400">
-          Simulate, audit, and dispatch the 4 core business workflows powering DiveSafe Phuket
+          Preview and manually trigger the 4 core workflow concepts locally in this browser. No background cron jobs, email servers, or WhatsApp Business API webhooks are connected.
         </p>
       </div>
 

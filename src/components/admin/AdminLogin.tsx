@@ -4,12 +4,10 @@ import { useData } from '../../context/DataContext';
 
 interface AdminLoginProps {
   onLoginSuccess: () => void;
-  onBackToCustomer: () => void;
 }
 
 export const AdminLogin: React.FC<AdminLoginProps> = ({
-  onLoginSuccess,
-  onBackToCustomer
+  onLoginSuccess
 }) => {
   const { settings } = useData();
   const [username, setUsername] = useState('admin');
@@ -44,10 +42,10 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             </div>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            DiveSafe Staff Portal
+            DiveSafe Business Hub
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Administrative Booking & Lead Management Dashboard
+            Internal Operations, Booking & Lead Management Portal
           </p>
         </div>
 
@@ -128,12 +126,14 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         </div>
 
         <div className="mt-6 text-center">
-          <button
-            onClick={onBackToCustomer}
+          <a
+            href="/finder"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-xs text-slate-400 hover:text-cyan-300 transition-colors underline"
           >
-            ← Return to Customer Experience Hub
-          </button>
+            Open Public Dive Experience Finder ↗
+          </a>
         </div>
       </div>
     </div>

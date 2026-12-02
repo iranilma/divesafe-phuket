@@ -1,27 +1,23 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
-import { Compass, Phone, MessageCircle, ShieldCheck, Globe, Menu, X, ArrowRight, UserCheck } from 'lucide-react';
+import { Compass, Phone, MessageCircle, ShieldCheck, Globe, Menu, X, ArrowRight } from 'lucide-react';
 import { SupportedLanguage } from '../types';
 
 interface HeaderProps {
-  onNavigateToAdmin: () => void;
   onNavigateToJourneys: (journey?: 'beginner' | 'certified' | 'courses') => void;
   onNavigateToCatalogue: (category?: string) => void;
   onNavigateToSection: (sectionId: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  onNavigateToAdmin,
   onNavigateToJourneys,
   onNavigateToCatalogue,
   onNavigateToSection
 }) => {
   const { language, setLanguage, t, isRtl } = useLanguage();
-  const { settings, leads } = useData();
+  const { settings } = useData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const newLeadsCount = leads.filter(l => l.status === 'New').length;
 
   const languages: { code: SupportedLanguage; label: string; flag: string }[] = [
     { code: 'en', label: 'English', flag: '🇬🇧' },
@@ -90,21 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               ))}
             </div>
-
-            {/* Admin Hub Direct Link */}
-            <button
-              onClick={onNavigateToAdmin}
-              className="flex items-center gap-1.5 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 px-2 py-0.5 rounded text-[11px] font-semibold transition-all shadow-sm"
-              title="Access Admin Booking Hub"
-            >
-              <UserCheck className="w-3 h-3 text-cyan-400" />
-              <span>{t.nav.adminPortal}</span>
-              {newLeadsCount > 0 && (
-                <span className="bg-amber-400 text-slate-950 text-[10px] px-1 rounded-full font-bold">
-                  {newLeadsCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
       </div>
@@ -259,13 +240,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold rounded-xl text-center shadow-md"
             >
               {t.nav.bookNow}
-            </button>
-            <button
-              onClick={() => handleNav(onNavigateToAdmin)}
-              className="w-full py-2 bg-slate-800 text-cyan-300 border border-cyan-700/40 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
-            >
-              <UserCheck className="w-4 h-4" />
-              <span>{t.nav.adminPortal}</span>
             </button>
           </div>
         </div>

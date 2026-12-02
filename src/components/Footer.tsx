@@ -9,17 +9,14 @@ import {
   ShieldCheck,
   MessageCircle,
   Award,
-  Globe,
-  UserCheck
+  Globe
 } from 'lucide-react';
 
 interface FooterProps {
-  onNavigateToAdmin: () => void;
   onNavigateToSection: (sectionId: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onNavigateToAdmin,
   onNavigateToSection
 }) => {
   const { t } = useLanguage();
@@ -198,15 +195,6 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   Chat with Roman Zack on WA
                 </a>
-              </li>
-              <li className="pt-2">
-                <button
-                  onClick={onNavigateToAdmin}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-800/40 rounded-lg text-[11px] font-semibold"
-                >
-                  <UserCheck className="w-3.5 h-3.5" />
-                  <span>Administrative Portal</span>
-                </button>
               </li>
             </ul>
           </div>

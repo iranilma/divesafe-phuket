@@ -1,8 +1,24 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/",
+      "destination": "/finder.html"
+    },
+    {
+      "source": "/finder",
+      "destination": "/finder.html"
+    },
+    {
+      "source": "/finder/",
+      "destination": "/finder.html"
+    },
+    {
+      "source": "/business-hub",
+      "destination": "/business-hub.html"
+    },
+    {
+      "source": "/business-hub/",
+      "destination": "/business-hub.html"
     }
   ]
 }

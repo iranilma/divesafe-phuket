@@ -27,13 +27,11 @@ import {
 interface JourneysSectionProps {
   initialJourney?: CustomerJourneyType;
   onEnquirySuccess?: (leadId: string) => void;
-  onNavigateToAdmin?: () => void;
 }
 
 export const JourneysSection: React.FC<JourneysSectionProps> = ({
   initialJourney = 'beginner',
-  onEnquirySuccess,
-  onNavigateToAdmin
+  onEnquirySuccess
 }) => {
   const { t, isRtl } = useLanguage();
   const { experiences, settings, addLead } = useData();
@@ -1107,7 +1105,7 @@ export const JourneysSection: React.FC<JourneysSectionProps> = ({
                   </div>
 
                   <p className="text-sm text-slate-300 mb-6">
-                    {t.journeys.enquirySuccess} You can now click below to open the pre-formatted WhatsApp chat with Roman Zack and our team, or inspect how this lead appears live in the Staff Portal.
+                    {t.journeys.enquirySuccess} Click below to open your pre-formatted WhatsApp chat with Roman Zack and the DiveSafe Phuket team.
                   </p>
 
                   {/* Generated WhatsApp Message Preview */}
@@ -1139,16 +1137,6 @@ export const JourneysSection: React.FC<JourneysSectionProps> = ({
                       <span>{t.journeys.openWhatsAppBtn}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
-
-                    {onNavigateToAdmin && (
-                      <button
-                        onClick={onNavigateToAdmin}
-                        className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-sm font-semibold flex items-center gap-2 transition-all"
-                      >
-                        <span>View in Admin Dashboard</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    )}
 
                     <button
                       onClick={() => {
